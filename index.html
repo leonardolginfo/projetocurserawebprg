@@ -3,9 +3,289 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>WanderLust Voyager | Explore the World</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanta@latest/dist/vanta.globe.min.js"></script>
+   <link rel="stylesheet" href="./style.css">
 </head>
-<body>
+<body class="font-sans antialiased">
+    <!-- Navigation Bar -->
+    <nav id="navbar" class="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-sm shadow-lg transition-all duration-300">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <a href="#home" class="text-2xl font-bold text-rose-600 hover:text-rose-700 transition duration-300">
+                        WanderLust Voyager
+                    </a>
+                </div>
+
+                <!-- Desktop Navigation -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="nav-link text-gray-700 hover:text-rose-600 transition duration-300">Home</a>
+                    <a href="#destinations" class="nav-link text-gray-700 hover:text-rose-600 transition duration-300">Destinations</a>
+                    <a href="#search" class="nav-link text-gray-700 hover:text-rose-600 transition duration-300">Search</a>
+                    <a href="#about" class="nav-link text-gray-700 hover:text-rose-600 transition duration-300">About</a>
+                    <a href="#contact" class="nav-link text-gray-700 hover:text-rose-600 transition duration-300">Contact</a>
+                    <a href="#contact" class="bg-rose-600 hover:bg-rose-700 text-white px-6 py-2 rounded-full transition duration-300">
+                        Plan Trip
+                    </a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg text-gray-700 hover:text-rose-600 hover:bg-gray-100 transition duration-300">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation Menu -->
+            <div id="mobile-menu" class="md:hidden hidden bg-white border-t border-gray-200 shadow-lg">
+                <div class="px-4 py-6 space-y-4">
+                    <a href="#home" class="block text-gray-700 hover:text-rose-600 transition duration-300 py-2">Home</a>
+                    <a href="#destinations" class="block text-gray-700 hover:text-rose-600 transition duration-300 py-2">Destinations</a>
+                    <a href="#search" class="block text-gray-700 hover:text-rose-600 transition duration-300 py-2">Search</a>
+                    <a href="#about" class="block text-gray-700 hover:text-rose-600 transition duration-300 py-2">About</a>
+                    <a href="#contact" class="block text-gray-700 hover:text-rose-600 transition duration-300 py-2">Contact</a>
+                    <a href="#contact" class="block bg-rose-600 hover:bg-rose-700 text-white px-6 py-3 rounded-full text-center transition duration-300 mt-4">
+                        Plan Trip
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
     
+    <!-- Hero Section -->
+    <section id="home" class="relative h-screen flex items-center justify-center text-white overflow-hidden pt-16">
+        <div class="absolute inset-0 bg-black/50 z-10"></div>
+        <div class="absolute inset-0 bg-[url('http://static.photos/travel/1920x1080/1')] bg-cover bg-center"></div>
+        <div class="container relative z-20 text-center px-4">
+            <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-fadeIn">Explore the World with WanderLust Voyager</h1>
+            <p class="text-xl md:text-2xl mb-8 max-w-2xl mx-auto">Discover cultures, landscapes, and unique experiences in every corner of the planet.</p>
+            <div class="flex flex-col md:flex-row justify-center gap-4">
+                <a href="#destinations" class="bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-8 rounded-full transition duration-300 transform hover:scale-105">Explore Destinations</a>
+                <a href="#search" class="bg-white/20 hover:bg-white/30 text-white font-bold py-3 px-8 rounded-full border border-white transition duration-300 transform hover:scale-105">Search Adventures</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Search Section -->
+    <section id="search" class="py-16 bg-gradient-to-b from-gray-50 to-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Find Your Dream Destination</h2>
+            <div class="max-w-2xl mx-auto bg-white rounded-xl shadow-lg p-2">
+                <div class="flex items-center">
+                    <input type="text" id="searchInput" placeholder="Search by country, city, or activity..." 
+                        class="flex-grow py-4 px-6 rounded-l-lg focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    <button id="searchButton" class="bg-rose-600 hover:bg-rose-700 text-white py-4 px-6 rounded-r-lg transition duration-300">
+                        <i data-feather="search"></i>
+                    </button>
+                </div>
+            </div>
+            <div id="searchResults" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+        </div>
+    </section>
+
+    <!-- Destinations Section -->
+    <section id="destinations" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Featured Destinations</h2>
+            
+            <!-- Beach Destinations -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                    <i data-feather="sun" class="mr-2 text-amber-400"></i> Beach Paradises
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="destination-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <img src="http://static.photos/beach/800x600/1" alt="Maldives Beach" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">Maldives</h4>
+                            <p class="text-gray-600 mb-4">Crystal clear waters and overwater bungalows await in this tropical paradise.</p>
+                            <button class="view-more-btn" data-destination="maldives">View Details</button>
+                        </div>
+                    </div>
+                    <div class="destination-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <img src="http://static.photos/beach/800x600/2" alt="Bali Beach" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">Bali, Indonesia</h4>
+                            <p class="text-gray-600 mb-4">Vibrant culture meets stunning beaches in this Indonesian island paradise.</p>
+                            <button class="view-more-btn" data-destination="bali">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Cultural Destinations -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                    <i data-feather="compass" class="mr-2 text-emerald-400"></i> Cultural Gems
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="destination-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <img src="http://static.photos/temple/800x600/1" alt="Kyoto Temple" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">Kyoto, Japan</h4>
+                            <p class="text-gray-600 mb-4">Experience ancient temples and traditional tea ceremonies in Japan's cultural capital.</p>
+                            <button class="view-more-btn" data-destination="kyoto">View Details</button>
+                        </div>
+                    </div>
+                    <div class="destination-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <img src="http://static.photos/temple/800x600/2" alt="Angkor Wat" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">Angkor Wat, Cambodia</h4>
+                            <p class="text-gray-600 mb-4">Explore the magnificent temple complex that's one of the wonders of the ancient world.</p>
+                            <button class="view-more-btn" data-destination="angkor">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Country Highlights -->
+            <div class="mb-16">
+                <h3 class="text-2xl font-semibold mb-6 flex items-center">
+                    <i data-feather="map" class="mr-2 text-blue-400"></i> Country Highlights
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="destination-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <img src="http://static.photos/italy/800x600/1" alt="Italy" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">Italy</h4>
+                            <p class="text-gray-600 mb-4">From the canals of Venice to the ruins of Rome, Italy offers endless wonders.</p>
+                            <button class="view-more-btn" data-destination="italy">View Details</button>
+                        </div>
+                    </div>
+                    <div class="destination-card bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition duration-300">
+                        <img src="http://static.photos/newzealand/800x600/1" alt="New Zealand" class="w-full h-64 object-cover">
+                        <div class="p-6">
+                            <h4 class="text-xl font-bold mb-2">New Zealand</h4>
+                            <p class="text-gray-600 mb-4">Breathtaking landscapes and adventure activities in Middle-earth's real-life counterpart.</p>
+                            <button class="view-more-btn" data-destination="newzealand">View Details</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-16 bg-gradient-to-b from-white to-gray-50">
+        <div class="container mx-auto px-4">
+            <div class="max-w-4xl mx-auto">
+                <h2 class="text-3xl font-bold text-center mb-12">About WanderLust Voyager</h2>
+                <div class="bg-white rounded-xl shadow-lg p-8 md:p-12">
+                    <div class="flex flex-col md:flex-row items-center mb-8">
+                        <div class="md:w-1/3 mb-6 md:mb-0 md:mr-8">
+                            <div class="bg-gray-100 rounded-xl p-4">
+                                <img src="http://static.photos/travel/600x600/3" alt="Our Team" class="rounded-lg w-full">
+                            </div>
+                        </div>
+                        <div class="md:w-2/3">
+                            <p class="text-lg mb-4">We are passionate about connecting travelers to the most amazing destinations around the world.</p>
+                            <p class="text-lg mb-4">We believe that travel transforms lives, and we want to help you find your next unforgettable journey.</p>
+                            <p class="text-lg">Our team of travel experts curates each recommendation to ensure you have the best possible experience.</p>
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mt-8">
+                        <div class="text-center p-4 rounded-lg bg-rose-50">
+                            <i data-feather="globe" class="w-8 h-8 mx-auto text-rose-600 mb-2"></i>
+                            <p class="font-bold">150+ Countries</p>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-blue-50">
+                            <i data-feather="users" class="w-8 h-8 mx-auto text-blue-600 mb-2"></i>
+                            <p class="font-bold">10,000+ Happy Travelers</p>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-amber-50">
+                            <i data-feather="star" class="w-8 h-8 mx-auto text-amber-600 mb-2"></i>
+                            <p class="font-bold">500+ Curated Experiences</p>
+                        </div>
+                        <div class="text-center p-4 rounded-lg bg-emerald-50">
+                            <i data-feather="award" class="w-8 h-8 mx-auto text-emerald-600 mb-2"></i>
+                            <p class="font-bold">Award-Winning Service</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 bg-gray-900 text-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">Contact Us</h2>
+            <div class="max-w-2xl mx-auto">
+                <form id="contactForm" class="bg-gray-800 rounded-xl shadow-lg p-8">
+                    <div class="mb-6">
+                        <label for="name" class="block mb-2">Your Name</label>
+                        <input type="text" id="name" required class="w-full px-4 py-3 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="email" class="block mb-2">Email Address</label>
+                        <input type="email" id="email" required class="w-full px-4 py-3 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-rose-500">
+                    </div>
+                    <div class="mb-6">
+                        <label for="message" class="block mb-2">Your Message</label>
+                        <textarea id="message" rows="5" required class="w-full px-4 py-3 rounded-lg bg-gray-700 border border-gray-600 focus:outline-none focus:ring-2 focus:ring-rose-500"></textarea>
+                    </div>
+                    <button type="submit" class="w-full bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Send Message</button>
+                </form>
+                <div class="mt-8 text-center">
+                    <p class="text-gray-400">Have questions, suggestions, or need help? Send us a message and we'll get back to you soon.</p>
+                    <div class="flex justify-center space-x-4 mt-6">
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="facebook"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="instagram"></i>
+                        </a>
+                        <a href="#" class="text-gray-400 hover:text-white transition duration-300">
+                            <i data-feather="twitter"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Destination Modal -->
+    <div id="destinationModal" class="fixed inset-0 z-50 hidden flex items-center justify-center p-4 bg-black/50">
+        <div class="bg-white rounded-xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="relative">
+                <button id="closeModal" class="absolute top-4 right-4 bg-white/80 rounded-full p-2 z-10 hover:bg-gray-200 transition duration-300">
+                    <i data-feather="x"></i>
+                </button>
+                <img id="modalImage" src="" alt="" class="w-full h-64 object-cover rounded-t-xl">
+            </div>
+            <div class="p-6">
+                <h3 id="modalTitle" class="text-2xl font-bold mb-4"></h3>
+                <p id="modalDescription" class="text-gray-700 mb-6"></p>
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div>
+                        <h4 class="font-semibold text-gray-500">Best Time to Visit</h4>
+                        <p id="modalBestTime" class="text-gray-800"></p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold text-gray-500">Average Cost</h4>
+                        <p id="modalCost" class="text-gray-800"></p>
+                    </div>
+                </div>
+                <div class="mb-6">
+                    <h4 class="font-semibold text-gray-500 mb-2">Highlights</h4>
+                    <ul id="modalHighlights" class="list-disc pl-5 space-y-1 text-gray-800"></ul>
+                </div>
+                <a href="#contact" class="inline-block bg-rose-600 hover:bg-rose-700 text-white font-bold py-3 px-6 rounded-lg transition duration-300">Plan Your Trip</a>
+            </div>
+        </div>
+    </div>
+
+    <custom-footer></custom-footer>
+
+    <!-- Scripts -->
+    <script src="/script.js"></script>
+   
 </body>
 </html>
